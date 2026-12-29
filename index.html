@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>I Love You, Hilola</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/Pass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+</head>
+<body>
+  <div id="scene-wrap"></div>
+
+  <div id="ui">
+    <div class="stage-indicator" id="stage">Universe</div>
+    <header class="brand">
+      <span class="heart">♥</span>
+      <span class="title">I Love You, Hilola</span>
+      <span class="subtitle">a love letter in every language</span>
+    </header>
+
+    <div class="stages">
+      <button data-stage="0">Universe</button>
+      <button data-stage="1">Gathering</button>
+      <button data-stage="2">Heart</button>
+      <button data-stage="3">Flower</button>
+    </div>
+
+    <div class="hint" id="hint">
+      <p>Scroll to unfold the story</p>
+      <p class="small">I love you, Hilola — in every language of the world · scroll up to return</p>
+    </div>
+
+    <div id="final-caption" class="final-caption">
+      <h1>I love you, Hilola</h1>
+      <p>in every language, in every world</p>
+    </div>
+
+    <div class="progress-wrap"><div id="progress" class="progress"></div></div>
+
+    <div id="loader" class="loader">
+      <div class="loader-inner">
+        <div class="spinner"></div>
+        <p>Gathering the world's love…</p>
+      </div>
+    </div>
+
+    <div id="fallback" class="fallback" hidden>
+      <h1>I love you, Hilola</h1>
+      <p class="translations">Je t'aime · Te amo · Я люблю тебя · 我爱你 · أحبك · Seni seviyorum</p>
+      <p class="note">This 3D experience needs WebGL to run. Please open it in a modern browser.</p>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./utils.js"></script>
+  <script src="./heart.js"></script>
+  <script src="./flower.js"></script>
+  <script src="./stars.js"></script>
+  <script src="./backdrop.js"></script>
+  <script src="./animation.js"></script>
+  <script src="./interaction.js"></script>
+  <script src="./scene.js"></script>
+  <script src="./words.js"></script>
+  <script src="./app.js"></script>
+  <script>
+    // stage buttons drive progress
+    document.querySelectorAll('.stages button').forEach((btn, i) => {
+      btn.addEventListener('click', () => {
+        const targets = [0, 0.33, 0.66, 1.0];
+        window.__setProgress && window.__setProgress(targets[i]);
+      });
+    });
+  </script>
+</body>
+</html>
